@@ -1,0 +1,44 @@
+name: SonarCloud Analysis
+
+on:
+  push:
+    branches:
+      - main # Або master, залежно від вашої головної гілки
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  build:
+    name: Build and analyze
+    # Для WPF обов'язково потрібна Windows
+    runs-on: windows-latest 
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Важливо для SonarCloud (щоб бачити історію комітів)
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: 'zulu' # SonarScanner вимагає Java для роботи
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x' # Вкажіть вашу версію .NET (наприклад, 8.0 або 7.0)
+
+      - name: Install SonarCloud scanner
+        run: dotnet tool install --global dotnet-sonarscanner
+
+      - name: Build and analyze
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Потрібно для коментарів у PR (генерується Гітхабом автоматично)
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}    # Ваш секретний токен з SonarCloud
+        # ЗАМІНІТЬ 'your_project_key' та 'your_org_key' на ваші реальні дані з SonarCloud
+        run: |
+          dotnet sonarscanner begin /k:"YuzvakDima_RetroCurator" /o:"yuzvakdima" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io"
+          dotnet build
+          dotnet sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}"
