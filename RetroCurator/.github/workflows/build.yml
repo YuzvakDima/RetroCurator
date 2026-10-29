@@ -3,7 +3,7 @@ name: SonarCloud Analysis
 on:
   push:
     branches:
-      - main # Або master, залежно від вашої головної гілки
+      - main 
   pull_request:
     types: [opened, synchronize, reopened]
 
@@ -28,7 +28,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x' # Вкажіть вашу версію .NET (наприклад, 8.0 або 7.0)
+          dotnet-version: '10.0' # Вкажіть вашу версію .NET (наприклад, 8.0 або 7.0)
 
       - name: Install SonarCloud scanner
         run: dotnet tool install --global dotnet-sonarscanner
