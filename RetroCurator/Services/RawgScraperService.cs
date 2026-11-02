@@ -6,15 +6,17 @@ using RetroCurator.Models;
 
 namespace RetroCurator.Services
 {
-    public class RawgScraperService : IScraperService
+    public sealed class RawgScraperService : IScraperService, IDisposable
     {
         private readonly HttpClient _httpClient;
-        private readonly string _apiKey = "6d59eabbf1884af1bba7a1400ec40af5";
+        private readonly string _apiKey;
 
         public RawgScraperService()
         {
             _httpClient = new HttpClient();
             _httpClient.DefaultRequestHeaders.Add("User-Agent", "RetroCurator_ThesisProject");
+
+            _apiKey = Environment.GetEnvironmentVariable("RAWG_API_KEY") ?? "КЛЮЧ_НЕ_ЗНАЙДЕНО";
         }
 
         public async Task<Game> FetchMetadataAsync(string title, string platform)
@@ -66,6 +68,11 @@ namespace RetroCurator.Services
             }
 
             return new Game();
+        }
+
+        public void Dispose()
+        {
+            _httpClient?.Dispose();
         }
     }
 }

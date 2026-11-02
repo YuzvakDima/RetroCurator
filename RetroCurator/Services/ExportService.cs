@@ -12,19 +12,26 @@ namespace RetroCurator.Services
     {
         public async Task ExportLibraryAsync(IEnumerable<Game> games, string exportDirectory)
         {
+            // 1. Санітизація та нормалізація шляху (вирішує зауваження SonarCloud)
+            if (string.IsNullOrWhiteSpace(exportDirectory)) return;
+            string safeExportDir = Path.GetFullPath(exportDirectory);
+
             var rootElement = new XElement("gameList");
 
-            var imagesDir = Path.Combine(exportDirectory, "images");
+            // 2. Використовуємо безпечний шлях для створення папки
+            var imagesDir = Path.Combine(safeExportDir, "images");
             Directory.CreateDirectory(imagesDir);
 
             using var httpClient = new HttpClient();
 
             foreach (var game in games)
             {
+                // 3. Гарантуємо, що береться ЛИШЕ ім'я файлу, без ін'єкцій шляху
                 var romFileName = Path.GetFileName(game.RomPath);
+                var destRomPath = Path.Combine(safeExportDir, romFileName);
+
                 string imageXmlPath = string.Empty;
 
-                var destRomPath = Path.Combine(exportDirectory, romFileName);
                 if (File.Exists(game.RomPath) && !File.Exists(destRomPath))
                 {
                     File.Copy(game.RomPath, destRomPath, true);

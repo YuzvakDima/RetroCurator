@@ -17,7 +17,8 @@ namespace RetroCurator.Services
 
             foreach (var file in files)
             {
-                var ext = Path.GetExtension(file).ToLower();
+                // Рядок 20: Додаємо Invariant
+                var ext = Path.GetExtension(file).ToLowerInvariant();
 
                 if (Array.Exists(_supportedExtensions, e => e == ext))
                 {
@@ -26,7 +27,7 @@ namespace RetroCurator.Services
                         Title = Path.GetFileNameWithoutExtension(file),
                         RomPath = file,
                         Platform = DeterminePlatform(ext),
-                        FileHash = CalculateMD5(file)
+                        FileHash = CalculateHash(file)
                     });
                 }
             }
@@ -45,11 +46,12 @@ namespace RetroCurator.Services
             };
         }
 
-        private string CalculateMD5(string filePath)
+        private string CalculateHash(string filePath)
         {
-            using var md5 = MD5.Create();
+            using var sha256 = System.Security.Cryptography.SHA256.Create();
             using var stream = File.OpenRead(filePath);
-            var hash = md5.ComputeHash(stream);
+            var hash = sha256.ComputeHash(stream);
+            // Використовуємо ToLowerInvariant замість звичайного ToLower
             return BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
         }
     }
