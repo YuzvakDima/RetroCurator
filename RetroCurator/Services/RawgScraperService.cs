@@ -64,7 +64,8 @@ namespace RetroCurator.Services
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"RAWG API Error: {ex.Message}");
+                // Виводимо помилку на екран замість тихого запису в консоль
+                System.Windows.MessageBox.Show($"Помилка скрапінгу: {ex.Message}", "Помилка RAWG API");
             }
 
             return new Game();

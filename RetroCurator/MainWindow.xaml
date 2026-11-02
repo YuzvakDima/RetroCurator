@@ -41,7 +41,7 @@
             <StackPanel>
                 <TextBlock Text="Редактор метаданих" FontWeight="Bold" FontSize="16" Margin="0,0,0,10" HorizontalAlignment="Center"/>
 
-                <Image Source="{Binding SelectedGame.CoverImagePath}" Height="180" Stretch="Uniform" Margin="0,0,0,10"/>
+                <Image Source="{Binding SelectedGame.CoverImagePath, TargetNullValue={x:Null}}" Height="180" Stretch="Uniform" Margin="0,0,0,10"/>
 
                 <TextBlock Text="Назва гри:" FontWeight="SemiBold"/>
                 <!-- Двостороння прив'язка UpdateSourceTrigger=PropertyChanged дозволяє відразу змінювати дані -->

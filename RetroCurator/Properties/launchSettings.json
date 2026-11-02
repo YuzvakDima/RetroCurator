@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "RetroCurator": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "RAWG_API_KEY": "6d59eabbf1884af1bba7a1400ec40af5"
+      }
+    }
+  }
+}
